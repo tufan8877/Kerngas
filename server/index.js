@@ -43,7 +43,7 @@ app.post('/api/contact', contactLimiter, upload.array('photos', 6), async (req, 
   const text = [`${body.requestType || 'Anfrage'}`, '', `Name: ${body.firstName} ${body.lastName}`, `Telefon: ${body.phone}`, `E-Mail: ${body.email}`, `Leistung: ${body.service}`, `Adresse: ${address}`, `Hersteller: ${body.manufacturer || '-'}`, `Gerätetyp: ${body.deviceType || '-'}`, `Ausführung: ${body.deviceClass || '-'}`, `Geräteart: ${body.deviceKind || '-'}`, `Fehlercode: ${body.errorCode || '-'}`, `Gewünschter Termin: ${body.preferredDate || '-'}`, `Alternative: ${body.alternativeDate || '-'}`, '', 'Beschreibung:', body.description].join('\n');
   try {
     await transporter.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: process.env.CONTACT_EMAIL, replyTo: body.email, subject: `Neue ${body.requestType || 'Anfrage'} von ${body.firstName} ${body.lastName}`, text, attachments });
-    await transporter.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: body.email, subject: 'Ihre Anfrage bei kerngas', text: `Vielen Dank für Ihre Anfrage. Wir haben Ihre Nachricht erhalten und melden uns persönlich. Eine Anfrage ist noch keine verbindliche Terminbestätigung.\n\nIhre Angaben:\n${text}` });
+    await transporter.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: body.email, subject: 'Ihre Anfrage bei Kerngas', text: `Vielen Dank für Ihre Anfrage. Wir haben Ihre Nachricht erhalten und melden uns persönlich. Eine Anfrage ist noch keine verbindliche Terminbestätigung.\n\nIhre Angaben:\n${text}` });
     return res.status(202).json({ ok: true });
   } catch (error) {
     console.error('Mail delivery failed', error);
