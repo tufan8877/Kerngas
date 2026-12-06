@@ -8,11 +8,13 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+app.disable('x-powered-by');
+if (process.env.RENDER === 'true') app.set('trust proxy', 1);
 const port = Number(process.env.PORT || 10000);
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { files: 6, fileSize: 10 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => cb(null, ['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype)),
+  limits: { files: 6, fileSize: 4 * 1024 * 1024, fields: 30, fieldSize: 8192, parts: 36 },
+  fileFilter: (_req, file, cb) => ['image/jpeg', 'image/png', 'image/webp'].includes(file.mimetype) ? cb(null, true) : cb(new Error('Invalid image type')),
 });
 const contactLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Zu viele Anfragen. Bitte versuchen Sie es später erneut.' } });
 const isAllowedImage = (buffer, mimetype) => {
@@ -22,34 +24,37 @@ const isAllowedImage = (buffer, mimetype) => {
   return jpeg || png || webp;
 };
 
-app.use(helmet({ contentSecurityPolicy: false }));
+app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"], imgSrc: ["'self'", 'data:', 'blob:'], connectSrc: ["'self'"], objectSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'self'"], formAction: ["'self'"] } }, referrerPolicy: { policy: 'strict-origin-when-cross-origin' } }));
 app.use(express.json({ limit: '100kb' }));
 app.use(express.static(path.join(__dirname, '../dist')));
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
-app.post('/api/contact', contactLimiter, upload.array('photos', 6), async (req, res) => {
-  const body = req.body;
+app.post('/api/contact', contactLimiter, (req, res, next) => { if (req.get('sec-fetch-site') === 'cross-site' || (req.get('origin') && !['https://kerngas.at','https://www.kerngas.at', `https://${req.get('host')}`].includes(req.get('origin')))) return res.status(403).json({error:'Anfrage nicht erlaubt.'}); res.set('Cache-Control','no-store'); next(); }, upload.array('photos', 6), async (req, res) => {
+  const body = req.body || {};
+  if (Object.entries(body).some(([key,value]) => typeof value !== 'string' || value.length > (key === 'description' ? 5000 : 300) || (key !== 'description' && /[\r\n\x00]/.test(value)))) return res.status(400).json({error:'Ungültige Eingaben.'});
   const required = ['firstName', 'lastName', 'phone', 'email', 'service', 'description', 'street', 'houseNumber', 'zip', 'city'];
   if (required.some((field) => typeof body[field] !== 'string' || !body[field].trim()) || body.privacy !== 'on') {
     return res.status(400).json({ error: 'Bitte füllen Sie alle Pflichtfelder aus.' });
   }
-  if (!/^\S+@\S+\.\S+$/.test(body.email) || body.description.length > 5000) return res.status(400).json({ error: 'Bitte prüfen Sie E-Mail-Adresse und Beschreibung.' });
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(body.email) || body.description.length > 5000) return res.status(400).json({ error: 'Bitte prüfen Sie E-Mail-Adresse und Beschreibung.' });
   const files = Array.isArray(req.files) ? req.files : [];
   if (files.some((file) => !isAllowedImage(file.buffer, file.mimetype))) return res.status(400).json({ error: 'Mindestens eine Datei ist kein gültiges JPG, PNG oder WebP.' });
   const attachments = files.map((file) => ({ filename: file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_'), content: file.buffer, contentType: file.mimetype }));
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.CONTACT_EMAIL) return res.status(503).json({ error: 'E-Mail-Versand ist derzeit nicht eingerichtet.' });
-  const transporter = nodemailer.createTransport({ host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT || 587), secure: Number(process.env.SMTP_PORT) === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
+  const transporter = nodemailer.createTransport({ host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT || 587), secure: Number(process.env.SMTP_PORT) === 465, requireTLS: Number(process.env.SMTP_PORT) !== 465, connectionTimeout: 10000, socketTimeout: 30000, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
   const address = `${body.street} ${body.houseNumber}${body.staircase ? `, Stiege ${body.staircase}` : ''}${body.door ? `, Tür ${body.door}` : ''}, ${body.zip} ${body.city}`;
   const text = [`${body.requestType || 'Anfrage'}`, '', `Name: ${body.firstName} ${body.lastName}`, `Telefon: ${body.phone}`, `E-Mail: ${body.email}`, `Leistung: ${body.service}`, `Adresse: ${address}`, `Hersteller: ${body.manufacturer || '-'}`, `Gerätetyp: ${body.deviceType || '-'}`, `Ausführung: ${body.deviceClass || '-'}`, `Geräteart: ${body.deviceKind || '-'}`, `Fehlercode: ${body.errorCode || '-'}`, `Gewünschter Termin: ${body.preferredDate || '-'}`, `Alternative: ${body.alternativeDate || '-'}`, '', 'Beschreibung:', body.description].join('\n');
   try {
     await transporter.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: process.env.CONTACT_EMAIL, replyTo: body.email, subject: `Neue ${body.requestType || 'Anfrage'} von ${body.firstName} ${body.lastName}`, text, attachments });
-    await transporter.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: body.email, subject: 'Ihre Anfrage bei Kerngas', text: `Vielen Dank für Ihre Anfrage. Wir haben Ihre Nachricht erhalten und melden uns persönlich. Eine Anfrage ist noch keine verbindliche Terminbestätigung.\n\nIhre Angaben:\n${text}` });
+    // No automatic email to unverified third-party addresses.
     return res.status(202).json({ ok: true });
   } catch (error) {
-    console.error('Mail delivery failed', error);
+    console.error('Mail delivery failed', error?.code || 'unknown');
     return res.status(502).json({ error: 'Die Nachricht konnte nicht versendet werden.' });
   }
 });
 
-app.use((_req, res) => res.sendFile(path.join(__dirname, '../dist/index.html')));
+const routes = new Set(['/','/leistungen','/thermenwartung','/reparatur','/notdienst','/hersteller','/ueber-uns','/kontakt','/terminanfrage','/stoerungsmeldung','/impressum','/datenschutz']);
+app.use((req,res) => { if (req.method !== 'GET' || !routes.has(req.path.replace(/\/$/,'') || '/')) return res.status(404).send('Seite nicht gefunden'); res.sendFile(path.join(__dirname,'../dist/index.html')); });
+app.use((err, _req, res, _next) => { if (err instanceof multer.MulterError || err.message === 'Invalid image type') return res.status(400).json({error:'Ungültiger Upload oder Dateigröße überschritten (max. 4 MB je Bild).'}); console.error('Request failed',err.code || 'unknown'); res.status(500).json({error:'Anfrage konnte nicht verarbeitet werden.'}); });
 app.listen(port, '0.0.0.0', () => console.log(`kerngas server listening on ${port}`));
