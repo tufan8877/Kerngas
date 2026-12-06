@@ -28,3 +28,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .legal-content p{line-height:1.8}.legal-content h2{line-height:1.25}
 @media(max-width:720px){.feature-row{gap:14px}.feature-row h3{font-size:19px}.service-card{padding:24px}.action-row .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.manufacturer-track{animation:none}.manufacturer-marquee{overflow-x:auto}.button,.service-card{transition:none}}
+
+/* Kerngas visual identity — editorial, light and technical */
+:root{font-family:Arial,Helvetica,sans-serif;--navy:#102d49;--navy-deep:#0b2238;--ink:#172b3e;--muted:#526474;--soft:#f4f6f7;--line:#dce3e8;line-height:1.65}
+.container{width:min(1240px,calc(100% - 64px))}
+.service-bar{background:#f4f6f7;color:var(--navy);border-bottom:1px solid var(--line);font-size:12px}
+.service-bar a{color:var(--navy)}.service-bar-inner{height:34px}
+.site-header{height:94px}.brand img{width:205px}.main-nav{gap:20px;font-size:13px}
+.main-nav>a:not(.nav-cta){padding:34px 0}.nav-cta,.button{border-radius:4px;font-size:14px;min-height:48px;padding:13px 20px}
+.hero{background:#f4f6f7;color:var(--navy);min-height:570px;overflow:hidden}
+.hero-media{inset:24px 24px 24px 53%;opacity:1;border-radius:6px;background-position:center}
+.hero-content{padding:90px 0;pointer-events:none}.hero-content a{pointer-events:auto}
+.hero h1,.page-hero h1,.section-title h2,.split-content h2,.contact-band h2,.legal-content h2,.form-section h2,.brand-card h2,.contact-panel h2,.success-box h2{font-family:Arial,Helvetica,sans-serif;text-transform:none;letter-spacing:-.035em;line-height:1.12}
+.hero h1{font-size:clamp(38px,4.1vw,62px);max-width:51%;font-weight:700;color:var(--navy);margin-bottom:25px}.hero h1 span{color:var(--navy)}
+.hero p{font-size:18px;color:var(--muted);max-width:44%;line-height:1.7}.hero .eyebrow{color:var(--red);font-size:11px}
+.hero .button-outline{color:var(--navy);border-color:#a6b4c0;background:transparent}.hero .button-outline:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hero-phone,.hero-phone strong{color:var(--navy)}.hero-phone{font-size:14px}
+.trust-strip{background:#fff;color:var(--navy);border-bottom:1px solid var(--line)}.trust-grid>div{padding:26px 0}.trust-grid>div+div{border-color:var(--line)}.trust-grid svg{color:var(--red);stroke-width:1.7}.trust-grid small{color:var(--muted)}
+.section{padding:92px 0}.section-title{max-width:720px;margin-bottom:36px}.section-title h2,.split-content h2,.contact-band h2{font-size:clamp(28px,3.3vw,44px)}.section-title p,.split-content p{font-size:17px}
+.eyebrow{letter-spacing:.11em;margin-bottom:12px;font-size:11px}
+.card-grid{gap:24px}.service-card{border:1px solid var(--line);border-radius:6px;padding:32px;min-height:255px;box-shadow:none}.service-card h3{font-size:22px;letter-spacing:-.025em}.service-card .icon-box{background:transparent;border:0;color:var(--red);justify-content:start;width:40px;height:40px;margin-bottom:18px}.service-card .icon-box svg{width:32px;height:32px}
+.split-section{width:min(1240px,calc(100% - 64px));margin:0 auto;border-radius:6px;overflow:hidden}.split-content{padding:55px 48px}.split-image{min-height:420px}
+.manufacturer-chip{border-radius:4px;min-width:145px;min-height:95px}.manufacturer-track{gap:14px}
+.process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.process-grid article{border-top:2px solid var(--line);padding-top:22px}.process-grid article span{font-size:30px;font-weight:700;color:var(--red)}.process-grid h3{font-size:21px;color:var(--navy);margin:10px 0}.process-grid p{color:var(--muted);margin:0}.process-section{background:#fff;border-bottom:1px solid var(--line)}
+.page-hero{padding:66px 0;background:#f4f6f7}.page-hero h1{font-size:clamp(34px,4.3vw,58px);max-width:850px}.page-hero-image{min-height:340px}.page-hero>div>p{font-size:18px}
+.feature-list{border-top:0;display:grid;gap:12px}.feature-row{border:1px solid var(--line);border-radius:5px;padding:22px;grid-template-columns:48px minmax(0,1fr)}.feature-number{background:#f4f6f7;border:0;color:var(--red);width:48px;height:48px}.feature-row h3{font-size:19px}
+.brand-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.brand-card{display:flex;flex-direction:column;align-items:flex-start;padding:24px;gap:18px}.brand-mark{width:100%;height:90px;border:0}.brand-logo{max-width:145px;max-height:64px}.brand-card h2{font-size:23px}.brand-card p{font-size:14px}
+.split-small>img{border-radius:6px}.contact-panel{border-radius:6px;padding:32px}.contact-panel h2{font-size:32px}.contact-grid{gap:40px}.contact-list strong{overflow-wrap:anywhere}.contact-option>svg{flex:none}
+.request-form{padding:36px;border-radius:6px}.form-section h2{font-size:23px}.field input,.field select,.field textarea{border-radius:4px;min-width:0}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field,.file-field{min-width:0}.legal-content h2{font-size:24px}.footer{padding-top:64px}.footer-logo{width:190px}
+@media(max-width:1100px){.main-nav{gap:12px;font-size:12px}.brand img{width:170px}.nav-cta{padding:10px 12px}.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.site-header{height:78px}.menu-toggle{display:block}.main-nav{display:none;position:absolute;left:0;right:0;top:78px;background:#fff;padding:16px 24px;flex-direction:column;align-items:stretch;box-shadow:0 12px 20px #102d491a}.main-nav.is-open{display:flex}.main-nav>a:not(.nav-cta){padding:10px 0}.hero h1{font-size:clamp(32px,4.5vw,48px)}.hero-actions{max-width:48%}.hero-content{padding:55px 0}.split-content{padding:35px}}
+@media(max-width:720px){.container,.split-section{width:calc(100% - 32px)}.hero{display:flex;flex-direction:column;min-height:0;align-items:stretch}.hero-content{order:0;padding:40px 0 30px}.hero-media{position:relative;inset:auto;order:1;height:260px;margin:0 16px 16px}.hero h1,.hero p,.hero-actions{max-width:100%}.hero h1{font-size:40px}.hero-actions .button{width:100%}.section{padding:56px 0}.trust-grid>div{padding:13px 0}.process-grid,.brand-grid,.form-grid{grid-template-columns:1fr}.process-grid{gap:24px}.brand-card{flex-direction:row;align-items:center}.brand-mark{width:90px;height:70px}.brand-logo{max-width:100%}.split-content{padding:28px 20px}.split-image{min-height:260px}.page-hero{padding:42px 0}.page-hero h1{font-size:36px}.request-form{padding:20px 16px}.feature-row{padding:16px;gap:12px}.contact-panel{padding:24px}.contact-option{padding:15px;gap:10px}.contact-option h3{font-size:17px}.footer-grid{gap:25px 16px}}
