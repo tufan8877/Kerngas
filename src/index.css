@@ -11,3 +11,20 @@
 /* Secondary actions on light backgrounds need dark text and a visible border. */
 .split-content .button-outline,.action-row .button-outline{color:var(--navy);border-color:var(--navy);background:transparent}
 .split-content .button-outline:hover,.action-row .button-outline:hover,.split-content .button-outline:focus-visible,.action-row .button-outline:focus-visible{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Consistent service design */
+.main-nav a[aria-current="page"]{color:var(--red)}
+.service-card,.brand-card,.contact-option,.side-note,.request-form{border-radius:8px}
+.service-card{display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 3px 14px rgba(6,37,74,.045)}
+.service-card .text-link{margin-top:auto}
+.icon-box,.feature-number{width:52px;height:52px;display:grid;place-items:center;border-radius:10px;background:#f0f4f8;color:var(--navy);border:1px solid #e1e8ef;flex:none}
+.icon-box svg,.feature-number svg{width:25px;height:25px;stroke-width:1.7}
+.feature-row{grid-template-columns:52px minmax(0,1fr);align-items:start;gap:20px}
+.feature-row h3{font-size:21px;line-height:1.35}
+.feature-row p,.service-card p,.brand-card p{line-height:1.65}
+.contact-option:hover,.brand-card:hover{border-color:#9cabbc;box-shadow:0 4px 16px rgba(6,37,74,.06)}
+.button,.nav-cta{border-radius:5px;min-height:44px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #527da8;outline-offset:3px}
+.legal-content p{line-height:1.8}.legal-content h2{line-height:1.25}
+@media(max-width:720px){.feature-row{gap:14px}.feature-row h3{font-size:19px}.service-card{padding:24px}.action-row .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.manufacturer-track{animation:none}.manufacturer-marquee{overflow-x:auto}.button,.service-card{transition:none}}
