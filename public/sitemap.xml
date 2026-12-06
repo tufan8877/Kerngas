@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/leistungen</loc></url>
-  <url><loc>/thermenwartung</loc></url>
-  <url><loc>/reparatur</loc></url>
-  <url><loc>/notdienst</loc></url>
-  <url><loc>/hersteller</loc></url>
-  <url><loc>/ueber-uns</loc></url>
-  <url><loc>/kontakt</loc></url>
-  <url><loc>/terminanfrage</loc></url>
-  <url><loc>/stoerungsmeldung</loc></url>
-  <url><loc>/impressum</loc></url>
-  <url><loc>/datenschutz</loc></url>
+  <url><loc>https://kerngas.at/</loc></url>
+  <url><loc>https://kerngas.at/leistungen</loc></url>
+  <url><loc>https://kerngas.at/thermenwartung</loc></url>
+  <url><loc>https://kerngas.at/reparatur</loc></url>
+  <url><loc>https://kerngas.at/notdienst</loc></url>
+  <url><loc>https://kerngas.at/hersteller</loc></url>
+  <url><loc>https://kerngas.at/ueber-uns</loc></url>
+  <url><loc>https://kerngas.at/kontakt</loc></url>
+  <url><loc>https://kerngas.at/terminanfrage</loc></url>
+  <url><loc>https://kerngas.at/stoerungsmeldung</loc></url>
+  <url><loc>https://kerngas.at/impressum</loc></url>
+  <url><loc>https://kerngas.at/datenschutz</loc></url>
 </urlset>
