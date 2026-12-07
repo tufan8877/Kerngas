@@ -1,0 +1,35 @@
+name: Dependency security repair
+on:
+  push:
+    paths:
+      - '.github/workflows/dependency-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm update
+      - run: npm audit fix
+        continue-on-error: true
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node --check server/index.js
+      - run: npm audit --json > audit-report.json
+        continue-on-error: true
+      - run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-repair
+          path: |
+            package.json
+            package-lock.json
+            audit-report.json
