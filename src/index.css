@@ -25,3 +25,6 @@
 .portal-float{left:auto;justify-content:flex-end;}
 .portal-float a:last-child{background:#25D366;color:#fff;}
 .portal-float a:last-child:hover{background:#1DA851;}
+
+.desktop-nav{display:none}
+@media(min-width:1000px){.portal-pill{width:calc(100% - 32px);max-width:1800px;gap:24px;padding:12px 24px}.portal-pill .mobile-menu-toggle{display:none}.desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,34px);flex:1}.desktop-nav details{position:relative}.desktop-nav summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:15px;font-weight:650;white-space:nowrap}.desktop-nav summary::-webkit-details-marker{display:none}.desktop-nav details[open] summary svg{transform:rotate(180deg)}.desktop-dropdown{position:absolute;top:calc(100% + 20px);left:0;min-width:220px;background:white;border-radius:16px;padding:10px;box-shadow:0 8px 30px #17456330}.portal-pill .desktop-dropdown a{justify-content:flex-start;padding:12px 15px;border-radius:8px;white-space:nowrap;font-size:15px}.desktop-dropdown a:hover,.desktop-dropdown a:focus-visible{background:#d9e9f3}.portal-logo{margin-right:0}.portal-logo img{width:180px}.portal-pill .portal-red{white-space:nowrap}.portal-menu{display:none}}
