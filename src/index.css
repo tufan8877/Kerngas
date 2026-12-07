@@ -12,3 +12,11 @@
 .portal-header:has(.portal-menu) .portal-menu{top:100%;height:auto;max-height:calc(100dvh - 150px);min-height:calc(100dvh - 150px);padding-top:24px;z-index:1;overscroll-behavior:contain;}
 .portal-header:has(.portal-menu)::after{content:"";position:fixed;inset:0;background:#fff;z-index:-1;pointer-events:none;}
 @media(max-width:650px){.portal-header:has(.portal-menu){min-height:104px;}.portal-header:has(.portal-menu) .portal-menu{max-height:calc(100dvh - 130px);min-height:calc(100dvh - 130px);}}
+
+/* Appointment and fault-report selection tiles */
+.request-form [data-step="0"] > div:has(> button[aria-pressed]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)) !important; min-width: 0; align-items: stretch; }
+.request-form [data-step="0"] button[aria-pressed] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 0; width: 100%; box-sizing: border-box; padding: 16px 8px !important; text-align: center; white-space: normal; font-size: clamp(13px, 1.65vw, 16px); line-height: 1.35; }
+.request-form [data-step="0"] button[aria-pressed] > div { width: 100%; min-width: 0; max-width: 100%; text-align: center; white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
+.request-form [data-step="0"] button[aria-pressed] > svg { flex: 0 0 auto; }
+@media (max-width: 600px) { .request-form [data-step="0"] > div:has(> button[aria-pressed]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 340px) { .request-form [data-step="0"] > div:has(> button[aria-pressed]) { grid-template-columns: minmax(0, 1fr) !important; } }
