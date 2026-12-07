@@ -5,7 +5,7 @@ on:
       - '.github/workflows/dependency-repair.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   repair:
     runs-on: ubuntu-latest
@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
+      - run: npm audit --json > before.json
+        continue-on-error: true
       - run: npm update
       - run: npm audit fix
         continue-on-error: true
@@ -25,6 +27,9 @@ jobs:
       - run: npm audit --json > audit-report.json
         continue-on-error: true
       - run: npm audit --omit=dev --audit-level=high
+      - name: Require improvement without critical vulnerabilities
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("before.json")).metadata.vulnerabilities; const b=JSON.parse(fs.readFileSync("audit-report.json")).metadata.vulnerabilities; console.log({before:a,after:b}); if(b.critical || b.high>a.high || b.total>a.total) process.exit(1)'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -32,4 +37,14 @@ jobs:
           path: |
             package.json
             package-lock.json
+            before.json
             audit-report.json
+      - name: Save tested dependency changes
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update verified npm dependencies"
+          git push origin HEAD:main
