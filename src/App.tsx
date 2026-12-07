@@ -4,7 +4,7 @@ import {
   Flame, Mail, Menu, MessageCircle, Phone, ShieldCheck, Thermometer, Wrench, X, Droplets, Gauge, Settings, Search, Package, ClipboardCheck
 } from 'lucide-react';
 
-const logo = '/images/KERNGAS-Logo_mit_rotem_Flammenemblem.png';
+const logo = '/images/Kerngas-Logo_mit_rotem_Flammenemblem.png';
 const phone = '0676 6166646';
 const whatsapp = 'https://wa.me/436766166646';
 const imageTherme = '/images/service-wartung.svg';
