@@ -20,3 +20,8 @@
 .request-form [data-step="0"] button[aria-pressed] > svg { flex: 0 0 auto; }
 @media (max-width: 600px) { .request-form [data-step="0"] > div:has(> button[aria-pressed]) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 @media (max-width: 340px) { .request-form [data-step="0"] > div:has(> button[aria-pressed]) { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* Floating WhatsApp contact only */
+.portal-float{left:auto;justify-content:flex-end;}
+.portal-float a:last-child{background:#25D366;color:#fff;}
+.portal-float a:last-child:hover{background:#1DA851;}
