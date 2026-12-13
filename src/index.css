@@ -79,3 +79,32 @@
 @media(min-width:1000px){.portal-pill{max-width:none;width:100%;margin:0;border-radius:0;padding:16px max(24px,calc((100vw - 1320px)/2));border:0;border-bottom:1px solid #dce8ee}.corporate-hero-grid{grid-template-columns:1fr 1fr}.corporate-copy{padding:20px 0}.corporate-hero{padding-bottom:42px}}
 @media(max-width:1000px){.company-services .photo-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.corporate-copy{grid-row:1}.hero-facts .hero-checks{grid-template-columns:1fr;padding:10px}.hero-facts li+li{border-left:0;border-top:1px solid #dce8ee}.company-services .photo-service-grid{grid-template-columns:1fr}.company-services .photo-service-image{height:210px}}
+
+/* Approved KERNGAS concept — original photography, diagonal hero, red accents */
+.kg-top-inner{width:min(1320px,calc(100% - 40px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kg-top-inner span,.kg-top-inner a{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.portal-top{background:#092e45;font-size:14px}
+.portal-header{background:linear-gradient(#092e45 0 40px,transparent 40px)}
+.portal-pill .portal-red,.hero-actions .button:not(.button-outline){background:#c71920;border-radius:40px}
+.corporate-hero{background:#f2f5f7;margin-top:0;padding:0;overflow:hidden}
+.corporate-hero-grid{width:100%;max-width:none;gap:0;grid-template-columns:1fr 1fr;align-items:stretch}
+.corporate-copy{grid-column:1;grid-row:1;padding:clamp(36px,5vw,85px) 28px clamp(36px,5vw,85px) max(24px,calc((100vw - 1320px)/2));align-self:center;min-width:0}
+.corporate-copy h1{font-size:clamp(36px,4vw,64px);color:#09263e;line-height:1.1;letter-spacing:-.035em}
+.corporate-copy h1 em{font-style:normal;color:#c71920}
+.corporate-copy .eyebrow{display:flex;align-items:center;gap:12px}
+.corporate-copy .eyebrow:before{content:"";width:36px;height:3px;background:#c71920;flex:none}
+.corporate-photo{grid-column:2;grid-row:1;margin:0;padding:0;border:0;border-radius:0;position:relative;background:#d9a1a1;min-width:0;clip-path:polygon(13% 0,100% 0,100% 100%,0 100%)}
+.corporate-photo img{width:100%;height:100%;min-height:400px;aspect-ratio:auto;object-fit:cover;border-radius:0;clip-path:polygon(16% 0,100% 0,100% 100%,3% 100%)}
+.hero-actions .button-outline{background:transparent;color:#09263e;border:1px solid #09263e;border-radius:40px}
+.trust-strip{background:#092e45;color:#fff;padding:22px 0}
+.trust-strip .trust-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.trust-strip .trust-grid>div{display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;border-radius:0;box-shadow:none;padding:10px 20px}
+.trust-strip .trust-grid>div+div{border-left:1px solid #ffffff50}
+.trust-strip .trust-grid svg{margin:0;padding:0;width:38px;height:38px;flex:none;background:none;color:white}
+.trust-strip .trust-grid strong{font-size:17px}.trust-strip .trust-grid small{font-size:13px;color:#e3edf3}
+.company-services .photo-service{box-shadow:0 6px 22px #092e4512}
+.company-services .photo-service h3{color:#09263e}
+.company-services .text-link{color:#b71920}
+@media(min-width:1000px){.portal-pill{padding-top:12px;padding-bottom:12px}.portal-logo img{width:205px}.portal-header{height:auto;min-height:112px}}
+@media(max-width:999px){.kg-top-mail{display:none!important}.trust-strip .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-strip .trust-grid>div:nth-child(3){border-left:0}}
+@media(max-width:650px){.kg-top-inner{width:calc(100% - 20px);justify-content:center;gap:12px;font-size:12px}.kg-top-inner>span:first-child{display:none}.corporate-hero{padding:18px 0 0}.corporate-hero-grid{grid-template-columns:minmax(0,1fr)}.corporate-copy{grid-column:1;grid-row:1;padding:24px 18px 30px}.corporate-photo{grid-column:1;grid-row:2;clip-path:none;background:none}.corporate-photo img{clip-path:none;min-height:0;height:auto;aspect-ratio:4/3}.trust-strip .trust-grid>div{padding:12px 8px;gap:8px}.trust-strip .trust-grid svg{width:25px;height:25px}.trust-strip .trust-grid strong{font-size:14px}.trust-strip .trust-grid small{font-size:12px}}
