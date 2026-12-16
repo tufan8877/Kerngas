@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.91",
+  "entries": [
+    {
+      "identifier": "urn:air:kerngas.at:website:service-information",
+      "displayName": "KERNGAS Gasgeräteservice",
+      "type": "text/html",
+      "url": "https://kerngas.at/leistungen",
+      "description": "Öffentliche Informationen zu Wartung, Reparatur und Stördienst für Gasgeräte in Wien und Umgebung. Keine automatisierte Buchungsschnittstelle.",
+      "representativeQueries": [
+        "Wer bietet Thermenwartung in Wien an?",
+        "Welche Leistungen bietet KERNGAS?",
+        "Wo finde ich Informationen zur Gasthermenreparatur in Wien?"
+      ]
+    }
+  ]
+}
