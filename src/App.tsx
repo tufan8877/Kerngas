@@ -112,6 +112,8 @@ function Legal({ privacy = false }: { privacy?: boolean }) {
     <p><strong>KERNGAS – Gasgeräteservice</strong><br />Inhaber: Tufan Dönmezyürek<br />Heiligenstädter Straße 152<br />1190 Wien, Österreich</p>
     <h2>Kontakt</h2>
     <p>Telefon: <a href="tel:+436766166646">0676 61 666 46</a><br />E-Mail: <a href="mailto:office@kerngas.at">office@kerngas.at</a><br />Website: <a href="https://www.kerngas.at">www.kerngas.at</a></p>
+    <h2>Zuständige Gewerbebehörde</h2>
+    <p>Magistrat der Stadt Wien<br />Magistratisches Bezirksamt für den 18. und 19. Bezirk<br />Web: <a href="https://www.wien.gv.at/mba/" target="_blank" rel="noopener noreferrer">www.wien.gv.at/mba/</a></p>
     <h2>Unternehmensgegenstand und Blattlinie</h2>
     <p>Informationswebsite über die von KERNGAS angebotenen Dienstleistungen rund um Gasgeräte, insbesondere Wartung, Fehlerdiagnose, Reparatur und Stördienst in Wien und Umgebung. Die Website dient der Information über Leistungen und Kontaktmöglichkeiten.</p>
     <h2>Inhaltliche Verantwortung</h2>
@@ -121,7 +123,7 @@ function Legal({ privacy = false }: { privacy?: boolean }) {
     <h2>Urheberrecht</h2>
     <p>Texte, Grafiken, Logos und andere Inhalte dieser Website dürfen nur im Rahmen der jeweils geltenden gesetzlichen Bestimmungen verwendet werden. Rechte Dritter, insbesondere an Herstellerlogos, bleiben unberührt.</p>
     <h2>Hinweis zu gesetzlichen Pflichtangaben</h2>
-    <p>Je nach tatsächlicher Rechtsform, Gewerbeberechtigung und Registereintragung können weitere Pflichtangaben erforderlich sein, insbesondere zur zuständigen Aufsichtsbehörde, Kammerzugehörigkeit, anwendbaren Rechtsvorschriften, UID oder einem Firmenbucheintrag. Diese Angaben wurden mangels verifizierter Informationen nicht ergänzt; die rechtliche Vollständigkeit des Impressums muss vor einer abschließenden Freigabe geprüft werden.</p>
+    <p>Je nach tatsächlicher Rechtsform, Gewerbeberechtigung und Registereintragung können weitere Pflichtangaben erforderlich sein, insbesondere zur Kammerzugehörigkeit, anwendbaren Rechtsvorschriften, UID oder einem Firmenbucheintrag. Diese Angaben wurden mangels verifizierter Informationen nicht ergänzt; die rechtliche Vollständigkeit des Impressums muss vor einer abschließenden Freigabe geprüft werden.</p>
   </>}</div></section></PageShell>;
 }
 
