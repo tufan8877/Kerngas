@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://kerngas.at/sitemap.xml
+Sitemap: https://www.kerngas.at/sitemap.xml
+
