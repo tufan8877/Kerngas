@@ -109,14 +109,14 @@ function Legal({ privacy = false }: { privacy?: boolean }) {
     <p>Stand: Dezember 2026. Diese Erklärung ist bei Änderungen der eingesetzten Dienste oder der technischen Verarbeitung zu aktualisieren. Weitere Empfänger, Analyse- oder Trackingdienste und tatsächliche internationale Datentransfers müssen vor einer abschließenden rechtlichen Freigabe anhand des laufenden Betriebs geprüft werden.</p>
   </> : <>
     <h2>Betreiber und Medieninhaber</h2>
-    <p><strong>KERNGAS – Gasgeräteservice</strong><br />Inhaber: Tufan Dönmezyürek<br />Heiligenstädter Straße 152<br />1190 Wien, Österreich</p>
+    <p><strong>KERNGAS – Gasgeräteservice</strong><br />Heiligenstädter Straße 152<br />1190 Wien, Österreich</p>
     <h2>Kontakt</h2>
     <p>Telefon: <a href="tel:+436766166646">0676 61 666 46</a><br />E-Mail: <a href="mailto:office@kerngas.at">office@kerngas.at</a><br />Website: <a href="https://www.kerngas.at">www.kerngas.at</a></p>
     <h2>Zuständige Gewerbebehörde</h2>
     <p>Magistrat der Stadt Wien<br />Magistratisches Bezirksamt für den 18. und 19. Bezirk<br />Web: <a href="https://www.wien.gv.at/mba/" target="_blank" rel="noopener noreferrer">www.wien.gv.at/mba/</a></p>
     <h2>Unternehmensgegenstand und Blattlinie</h2>
     <p>Informationswebsite über die von KERNGAS angebotenen Dienstleistungen rund um Gasgeräte, insbesondere Wartung, Fehlerdiagnose, Reparatur und Stördienst in Wien und Umgebung. Die Website dient der Information über Leistungen und Kontaktmöglichkeiten.</p>
-    <h2>Inhaltliche Verantwortung</h2>
+    <h2>Betreiber, Medieninhaber und inhaltliche Verantwortung</h2>
     <p>Tufan Dönmezyürek, Heiligenstädter Straße 152, 1190 Wien, Österreich.</p>
     <h2>Externe Links</h2>
     <p>Diese Website kann Links zu externen Angeboten enthalten. Für deren Inhalte und Datenverarbeitung sind die jeweiligen Betreiber verantwortlich. Bei Bekanntwerden rechtswidriger Inhalte werden wir betroffene Links prüfen.</p>
