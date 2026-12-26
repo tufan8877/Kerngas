@@ -26,7 +26,20 @@ const isAllowedImage = (buffer, mimetype) => {
 
 app.use(helmet({ contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"], imgSrc: ["'self'", 'data:', 'blob:'], connectSrc: ["'self'"], objectSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'self'"], formAction: ["'self'"] } }, referrerPolicy: { policy: 'strict-origin-when-cross-origin' } }));
 app.use(express.json({ limit: '100kb' }));
-app.use(express.static(path.join(__dirname, '../dist')));
+const dist = path.join(__dirname, '../dist');
+const routes = new Set(['/','/leistungen','/thermenwartung','/reparatur','/notdienst','/hersteller','/ueber-uns','/kontakt','/terminanfrage','/stoerungsmeldung','/impressum','/datenschutz']);
+app.use((req, res, next) => {
+  if (!['GET', 'HEAD'].includes(req.method)) return next();
+  const normalized = req.path.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  if (!routes.has(normalized)) return next();
+  const query = req.originalUrl.slice(req.path.length);
+  if (req.hostname === 'kerngas.at') return res.redirect(301, 'https://www.kerngas.at' + normalized + query);
+  if (req.path !== normalized) return res.redirect(301, normalized + query);
+  return res.sendFile(path.join(dist, normalized === '/' ? 'index.html' : normalized.slice(1) + '/index.html'));
+});
+app.use(express.static(dist, { index: false, redirect: false, setHeaders(res, file) {
+  if (file.startsWith(path.join(dist, 'assets') + path.sep)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+} }));
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 app.post('/api/contact', contactLimiter, (req, res, next) => { if (req.get('sec-fetch-site') === 'cross-site' || (req.get('origin') && !['https://kerngas.at','https://www.kerngas.at', `https://${req.get('host')}`].includes(req.get('origin')))) return res.status(403).json({error:'Anfrage nicht erlaubt.'}); res.set('Cache-Control','no-store'); next(); }, upload.array('photos', 6), async (req, res) => {
@@ -54,7 +67,10 @@ app.post('/api/contact', contactLimiter, (req, res, next) => { if (req.get('sec-
   }
 });
 
-const routes = new Set(['/','/leistungen','/thermenwartung','/reparatur','/notdienst','/hersteller','/ueber-uns','/kontakt','/terminanfrage','/stoerungsmeldung','/impressum','/datenschutz']);
-app.use((req,res) => { if (req.method !== 'GET' || !routes.has(req.path.replace(/\/$/,'') || '/')) return res.status(404).send('Seite nicht gefunden'); res.sendFile(path.join(__dirname,'../dist/index.html')); });
+app.use((req, res) => {
+  if (['GET', 'HEAD'].includes(req.method) && req.accepts('html') && !req.path.startsWith('/api/')) return res.status(404).sendFile(path.join(dist, '404.html'));
+  return res.status(404).send('Seite nicht gefunden');
+});
 app.use((err, _req, res, _next) => { if (err instanceof multer.MulterError || err.message === 'Invalid image type') return res.status(400).json({error:'Ungültiger Upload oder Dateigröße überschritten (max. 4 MB je Bild).'}); console.error('Request failed',err.code || 'unknown'); res.status(500).json({error:'Anfrage konnte nicht verarbeitet werden.'}); });
 app.listen(port, '0.0.0.0', () => console.log(`kerngas server listening on ${port}`));
+
