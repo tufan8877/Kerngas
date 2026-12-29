@@ -114,3 +114,10 @@
 .hero-video-toggle{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:#09263ecc;color:white;z-index:1}
 .hero-video-toggle:hover{background:#09263e}
 @media(max-width:650px){.hero-video-toggle{right:12px;bottom:12px}}
+
+/* Mobile only: preserve the original landscape framing and align with the hero copy. */
+@media (max-width:650px){
+  .corporate-hero .corporate-copy{padding-bottom:20px}
+  .corporate-hero .corporate-photo{margin:0 18px 22px;border-radius:16px;overflow:hidden;background:#09263e;box-shadow:0 5px 18px #09263e18}
+  .corporate-hero .corporate-photo .hero-video{width:100%;height:auto;aspect-ratio:910/512;object-fit:contain;border-radius:0}
+}
