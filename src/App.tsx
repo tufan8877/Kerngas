@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle, ArrowRight, BadgeCheck, CalendarDays, Check, ChevronDown, Clock3,
-  Flame, MapPin, Mail, Menu, MessageCircle, Phone, ShieldCheck, Thermometer, Wrench, X, Droplets, Gauge, Settings, Search, Package, ClipboardCheck, Pause, Play
+  Flame, MapPin, Mail, Menu, MessageCircle, Phone, ShieldCheck, Thermometer, Wrench, X, Droplets, Gauge, Settings, Search, Package, ClipboardCheck
 } from 'lucide-react';
 
 const logo = '/images/Kerngas-Logo_mit_rotem_Flammenemblem.png';
@@ -44,8 +44,6 @@ function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string
 
 function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -64,30 +62,12 @@ function HeroVideo() {
     return () => motion.removeEventListener('change', updatePlayback);
   }, []);
 
-  function togglePlayback() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.muted = true;
-      void video.play().catch(() => undefined);
-    } else {
-      video.pause();
-    }
-  }
-
   return <figure className="corporate-photo">
     <video ref={videoRef} className="hero-video" src="/videos/kerngas-startseite.mp4"
       poster="/images/kerngas-startseite.webp" muted loop playsInline preload="none"
-      aria-label="Video: Gasbrenner in Betrieb"
-      onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-      onError={() => { setFailed(true); setPlaying(false); }}>
+      aria-label="Video: Gasbrenner in Betrieb">
       Ihr Browser unterstützt keine Videowiedergabe.
     </video>
-    {!failed && <button className="hero-video-toggle" type="button" onClick={togglePlayback}
-      aria-label={playing ? 'Video pausieren' : 'Video abspielen'}
-      title={playing ? 'Video pausieren' : 'Video abspielen'}>
-      {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-    </button>}
   </figure>;
 }
 
