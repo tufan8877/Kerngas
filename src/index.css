@@ -118,3 +118,8 @@
   .corporate-hero .corporate-photo{margin:0 18px 22px;border-radius:16px;overflow:hidden;background:#09263e;box-shadow:0 5px 18px #09263e18}
   .corporate-hero .corporate-photo .hero-video{width:100%;height:auto;aspect-ratio:910/512;object-fit:contain;border-radius:0}
 }
+
+/* Gasgeräte overview: full video frame on desktop and mobile. */
+.gas-device-video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:910/512;object-fit:contain;object-position:center;background:#09263e;border-radius:20px}
+.page-photo-grid .gas-device-video{border-radius:24px}
+@media(max-width:650px){.gas-device-video,.page-photo-grid .gas-device-video{border-radius:16px}}
