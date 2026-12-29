@@ -1,7 +1,7 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle, ArrowRight, BadgeCheck, CalendarDays, Check, ChevronDown, Clock3,
-  Flame, MapPin, Mail, Menu, MessageCircle, Phone, ShieldCheck, Thermometer, Wrench, X, Droplets, Gauge, Settings, Search, Package, ClipboardCheck
+  Flame, MapPin, Mail, Menu, MessageCircle, Phone, ShieldCheck, Thermometer, Wrench, X, Droplets, Gauge, Settings, Search, Package, ClipboardCheck, Pause, Play
 } from 'lucide-react';
 
 const logo = '/images/Kerngas-Logo_mit_rotem_Flammenemblem.png';
@@ -9,7 +9,6 @@ const phone = '0676 6166646';
 const whatsapp = 'https://wa.me/436766166646';
 const imageTherme = '/images/F13BCAE6-84A2-4E60-8FE8-2EFE7ABE9572.png';
 const imageBoiler = '/images/99E675E2-77B1-4993-BD7A-4CB5177A61AE.png';
-const imageTechnician = '/images/09B73EA9-52B1-420A-AA62-BF29997ED65D.png';
 const imageRepair = '/images/BB7321E2-672C-4DC1-A35B-CBBEA708A4AA.png';
 const imageService = '/images/4FD117B8-FE0B-410A-9CEE-67E96F403F6A.png';
 
@@ -43,8 +42,57 @@ function PageShell({ children, eyebrow, title, intro, image }: { children: React
 function Button({ href, children, secondary = false }: { href: string; children: React.ReactNode; secondary?: boolean }) { return <a className={secondary ? 'button button-outline' : 'button'} href={href}>{children} <ArrowRight size={17} /></a> }
 function SectionTitle({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) { return <div className="section-title"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div> }
 
+function HeroVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePlayback = () => {
+      if (motion.matches) {
+        video.pause();
+      } else {
+        video.muted = true;
+        void video.play().catch(() => undefined);
+      }
+    };
+    updatePlayback();
+    motion.addEventListener('change', updatePlayback);
+    return () => motion.removeEventListener('change', updatePlayback);
+  }, []);
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.muted = true;
+      void video.play().catch(() => undefined);
+    } else {
+      video.pause();
+    }
+  }
+
+  return <figure className="corporate-photo">
+    <video ref={videoRef} className="hero-video" src="/videos/kerngas-startseite.mp4"
+      poster="/images/kerngas-startseite.webp" muted loop playsInline preload="none"
+      aria-label="Video: Gasbrenner in Betrieb"
+      onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+      onError={() => { setFailed(true); setPlaying(false); }}>
+      Ihr Browser unterstützt keine Videowiedergabe.
+    </video>
+    {!failed && <button className="hero-video-toggle" type="button" onClick={togglePlayback}
+      aria-label={playing ? 'Video pausieren' : 'Video abspielen'}
+      title={playing ? 'Video pausieren' : 'Video abspielen'}>
+      {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+    </button>}
+  </figure>;
+}
+
 function Home() { return <><Header /><main>
-  <section className="corporate-hero"><div className="container corporate-hero-grid"><figure className="corporate-photo"><img src={imageTechnician} alt="Servicetechniker an einer Gastherme" {...{fetchpriority:'high'}}/></figure><div className="corporate-copy"><span className="eyebrow">Ihr Gasgeräteservice in Wien & Umgebung</span><h1>Wartung, Reparatur & Stördienst für <em>Gasgeräte</em> in Wien</h1><p>Persönlicher Kundendienst für Ihre Gastherme und Heizungsanlage.</p><div className="hero-actions"><Button href="/terminanfrage">Jetzt Termin anfragen</Button><a className="button button-outline" href={`tel:+436766166646`}><Phone size={18}/>{phone}</a></div></div></div></section>
+  <section className="corporate-hero"><div className="container corporate-hero-grid"><HeroVideo /><div className="corporate-copy"><span className="eyebrow">Ihr Gasgeräteservice in Wien & Umgebung</span><h1>Wartung, Reparatur & Stördienst für <em>Gasgeräte</em> in Wien</h1><p>Persönlicher Kundendienst für Ihre Gastherme und Heizungsanlage.</p><div className="hero-actions"><Button href="/terminanfrage">Jetzt Termin anfragen</Button><a className="button button-outline" href={`tel:+436766166646`}><Phone size={18}/>{phone}</a></div></div></div></section>
   <section className="trust-strip"><div className="container trust-grid"><div><Clock3/><span><strong>24/7 erreichbar</strong><small>Auch außerhalb der Geschäftszeiten</small></span></div><div><MapPin/><span><strong>Wien & Umgebung</strong><small>Regionaler Kundendienst</small></span></div><div><Wrench/><span><strong>Service ab 179 €</strong><small>Wartung & Reparatur</small></span></div><div><CalendarDays/><span><strong>Flexible Terminabstimmung</strong><small>Persönlicher Service</small></span></div></div></section>
   <section className="section welcome-section"><div className="container"><h2>Ihr Ansprechpartner für Wartung und Reparatur</h2><p>KERNGAS betreut Gasthermen und Heizkessel verschiedener Hersteller in Wien & Umgebung. Von der regelmäßigen Wartung bis zur gezielten Störungsdiagnose stehen Ihre Heizung und Warmwasserversorgung im Mittelpunkt.</p></div></section><section className="section company-services"><div className="container"><SectionTitle eyebrow="KERNGAS Kundendienst" title="Unsere Leistungen für Ihre Gasgeräte" text="Wartung, Fehlerdiagnose und Reparatur in Wien & Umgebung."/><div className="photo-service-grid">{[{title:"Thermenwartung",image:imageTherme,href:"/thermenwartung",items:["Gasthermen und Heizkessel","Heizwert- und Brennwertgeräte","Kontrolle und Reinigung"]},{title:"Reparatur",image:imageRepair,href:"/reparatur",items:["Gezielte Fehlerdiagnose","Defekte Komponenten","Heizungs- und Warmwasserprobleme"]},{title:"Stördienst",image:"/images/6AC18B6D-B79C-4583-84AF-B91BC2ACE386.png",href:"/notdienst",items:["Heizungsausfall","Warmwasserausfall","Gerätefehler und Störmeldungen"]},{title:"Hersteller Service",image:"/images/service-geraete.svg",href:"/hersteller",items:["Gängige Gasgerätemarken","Heizwert- und Brennwertgeräte"]}].map(service=><article className="photo-service" key={service.href} ><a href={service.href} className="photo-service-image">{service.href === "/hersteller" ? <svg viewBox="0 0 600 445" width="100%" height="100%" preserveAspectRatio="none" role="img" aria-label="Vaillant, Junkers, Bosch, Wolf, Buderus und Baxi" style={{display:"block",width:"100%",height:"100%"}}><defs><radialGradient id="brandBlue" cx="48%" cy="42%" r="75%"><stop stopColor="#c9efff"/><stop offset=".55" stopColor="#9edff9"/><stop offset="1" stopColor="#39b9ed"/></radialGradient></defs><rect width="600" height="445" rx="34" fill="url(#brandBlue)"/>{manufacturers.slice(0,6).map((brand,i)=>{const x=29+(i%3)*187,y=105+Math.floor(i/3)*155;return <g key={brand}><rect x={x} y={y+3} width="166" height="104" rx="20" fill="#174b70" opacity=".12"/><rect x={x} y={y} width="166" height="104" rx="20" fill="#f5fbff"/>{<svg x={x+7} y={y+9} width="152" height="86" viewBox="0 0 152 86" overflow="hidden"><image href={manufacturerLogos[brand]} x="6" y="5" width="140" height="76" preserveAspectRatio="xMidYMid meet" style={{mixBlendMode:"multiply"}}/></svg>}</g>})}</svg> : <img src={service.image} alt={service.title} loading="lazy" decoding="async"/>}</a><div className="photo-service-body"><h3>{service.title}</h3><ul>{service.items.map(item=><li key={item}><Check size={16}/>{item}</li>)}</ul><a className="text-link" href={service.href}>Mehr erfahren <ArrowRight size={17}/></a></div></article>)}</div></div></section><section className="urgent-service"><div className="container urgent-grid"><div><span className="eyebrow">KERNGAS Stördienst · Wien & Umgebung</span><h2>Ihre Therme ist ausgefallen?</h2><p>Keine Heizung, kein Warmwasser oder ein Fehlercode am Gerät? Kontaktieren Sie uns zur Abstimmung eines Einsatzes.</p></div><div className="urgent-actions"><a className="urgent-phone" href={`tel:+436766166646`}><Phone size={24}/>{phone}</a><Button href="/stoerungsmeldung">Störung online melden</Button></div></div></section>
   <section className="split-section"><figure className="split-image"><img src="/images/service-geraete.svg" alt="Gasgerät und Heiztechnik" loading="lazy" decoding="async"/></figure><div className="split-content"><span className="eyebrow">Gasgeräte im Überblick</span><h2>Service für Heizwert- und Brennwertgeräte</h2><p>Je nach Bauart, Hersteller und Zustand unterscheiden sich die Anforderungen an Wartung und Reparatur. Anhand Ihrer Gerätedaten klären wir den passenden Servicebedarf.</p><ul className="check-list"><li><Check /> Gasthermen und Kombigeräte</li><li><Check /> Heizkessel und Durchlauferhitzer</li><li><Check /> Heizwert- und Brennwerttechnik</li></ul><Button href="/leistungen" secondary>Leistungen ansehen</Button></div></section>
